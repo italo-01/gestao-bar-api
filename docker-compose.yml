@@ -2,13 +2,13 @@ services:
   postgres-db:
     image: postgres:17-alpine
     container_name: bar-db
-    restart: always
+    restart: no
     environment:
       POSTGRES_DB: ${DB_NAME}
       POSTGRES_USER: ${DB_USERNAME}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
     ports:
-      - "5432:5432"
+      - "5436:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
