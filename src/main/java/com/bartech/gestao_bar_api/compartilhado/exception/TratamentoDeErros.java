@@ -29,13 +29,12 @@ public class TratamentoDeErros extends ResponseEntityExceptionHandler {
         return problema;
     }
 
-    @ExceptionHandler(Exception.class)
+    @ExceptionHandler(ConflitoException.class)
     public ProblemDetail tratarErroInesperado(Exception exception) {
         log.error("Erro inesperado", exception);
         ProblemDetail problema = ProblemDetail.forStatusAndDetail(
-                HttpStatus.INTERNAL_SERVER_ERROR,
-                "Ocorreu um erro inesperado. Tente novamente mais tarde.");
-        problema.setTitle("Erro interno");
+                HttpStatus.CONFLICT, exception.getMessage());
+        problema.setTitle("Conflito");
         return problema;
     }
 
