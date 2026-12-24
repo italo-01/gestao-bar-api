@@ -25,8 +25,7 @@ public class CategoriaController {
     }
 
     @PostMapping
-    public ResponseEntity<CategoriaResponse> cadastrar(
-            @RequestBody @Valid DadosCadastroCategoria dados,
+    public ResponseEntity<CategoriaResponse> cadastrar(@RequestBody @Valid DadosCadastroCategoria dados,
             UriComponentsBuilder uribuilder) {
 
         CategoriaResponse resposta = categoriaService.cadastrarCategoria(dados);
