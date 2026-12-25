@@ -1,5 +1,6 @@
 package com.bartech.gestao_bar_api.categoria.controller;
 
+import com.bartech.gestao_bar_api.categoria.domain.Categoria;
 import com.bartech.gestao_bar_api.categoria.repository.CategoriaRepository;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -63,4 +64,22 @@ public class CategoriaControllerIT {
 
         assertEquals(0, categoriaRepository.count());
     }
+    @Test
+    void deveRetornar409QuandoNomeForDuplicado() throws Exception{
+
+        categoriaRepository.save(new Categoria("Bebidas"));
+
+        String json = """
+        {"nome": "Bebidas"}
+        """;
+        mockMvc.perform(post("/api/v1/categorias")
+
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isConflict());
+
+        assertEquals(1, categoriaRepository.count());
+
+    }
+            
 }
