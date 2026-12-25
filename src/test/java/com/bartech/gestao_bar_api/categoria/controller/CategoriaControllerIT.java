@@ -81,5 +81,23 @@ public class CategoriaControllerIT {
         assertEquals(1, categoriaRepository.count());
 
     }
+    @Test
+    void deveRetornar409QuandoNomeDuplicadoComMaiusculaDiferente() throws Exception{
+
+        categoriaRepository.save(new Categoria("Bebidas"));
+
+        String json = """
+        {"nome": "bebidas"}
+        """;
+        
+        mockMvc.perform(post("/api/v1/categorias")
+
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json))
+                .andExpect(status().isConflict());
+
+        assertEquals(1, categoriaRepository.count());
+
+    }
             
 }
