@@ -89,14 +89,31 @@ public class CategoriaControllerIT {
         String json = """
         {"nome": "bebidas"}
         """;
-        
-        mockMvc.perform(post("/api/v1/categorias")
 
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(json))
-                .andExpect(status().isConflict());
+        mockMvc.perform(post("/api/v1/categorias")
+                 .contentType(MediaType.APPLICATION_JSON)
+                 .content(json))
+                 .andExpect(status().isConflict());
 
         assertEquals(1, categoriaRepository.count());
+
+    }
+    @Test
+    void deveRetornar400QuandoNomeMaiorQue60Caracteres() throws Exception {
+
+        String nome = "A".repeat(61);
+
+        String json = """
+        {"nome": "%s"}
+        """.formatted(nome);
+
+        mockMvc.perform(post("/api/v1/categorias")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+
+        assertEquals(0, categoriaRepository.count());
+
 
     }
             
