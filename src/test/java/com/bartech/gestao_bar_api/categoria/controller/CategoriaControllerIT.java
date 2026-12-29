@@ -116,5 +116,21 @@ public class CategoriaControllerIT {
 
 
     }
+    @Test
+    void deveRetornar201ComNomeSemEspaço () throws Exception{
+
+        String json = """
+        {"nome": " Bebidas  "}
+        """;
+
+        mockMvc.perform(post("/api/v1/categorias")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.nome").value("Bebidas"));
+
+        assertEquals(1, categoriaRepository.count());
+
+    }
             
 }
