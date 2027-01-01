@@ -123,7 +123,7 @@ public class CategoriaControllerIT {
 
     }
     @Test
-    void deveRetornar201ComNomeSemEspaço () throws Exception{
+    void deveRetornar201ComNomeSemEspaco() throws Exception {
 
         String json = """
         {"nome": " Bebidas  "}
