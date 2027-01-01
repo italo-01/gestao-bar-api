@@ -113,7 +113,10 @@ public class CategoriaControllerIT {
         mockMvc.perform(post("/api/v1/categorias")
                 .contentType(MediaType.APPLICATION_JSON)
                 .content(json))
-                .andExpect(status().isBadRequest());
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.title").value("Dados inválidos"))
+                .andExpect(jsonPath("$.campos[0].campo").value("nome"))
+                .andExpect(jsonPath("$.campos[0].mensagem").value("O nome deve ter no máximo 60 caracteres"));
 
         assertEquals(0, categoriaRepository.count());
 
