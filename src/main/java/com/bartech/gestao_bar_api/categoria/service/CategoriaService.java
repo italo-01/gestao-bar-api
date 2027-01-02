@@ -32,10 +32,10 @@ public class CategoriaService {
         return CategoriaResponse.de(categoria);
 
     }
-    @Transactional
+    @Transactional(readOnly = true)
     public List<DadosListagemCategoria> listarCategoria(){
 
-        var lista = categoriaRepository.findAll();
+        var lista = categoriaRepository.findAllByOrderByNomeAsc();
 
         return lista
                 .stream()
